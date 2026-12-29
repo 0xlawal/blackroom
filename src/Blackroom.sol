@@ -344,10 +344,7 @@ contract Blackroom is ZamaMultiChainConfig {
     ///      notional uses one mul + plaintext div: 1.31M HCU instead of
     ///      2.91M for mulDiv — the difference between one crossing per
     ///      transaction and three.
-    function _validateBuy(uint64 budget, euint64 p, euint64 s)
-        internal
-        returns (euint64 escrow, ebool funded)
-    {
+    function _validateBuy(uint64 budget, euint64 p, euint64 s) internal returns (euint64 escrow, ebool funded) {
         euint64 lock = FHE.select(
             FHE.ge(quoteBalance[msg.sender], FHE.asEuint64(budget)), FHE.asEuint64(budget), quoteBalance[msg.sender]
         );

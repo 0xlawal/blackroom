@@ -62,18 +62,8 @@ contract BlackroomTest is TestFhevm {
     }
 
     function _order(uint256 id) internal view returns (Blackroom.Order memory) {
-        (
-            address o,
-            uint64 e,
-            bool ib,
-            bool act,
-            euint64 pr,
-            euint64 sz,
-            euint64 fl,
-            euint64 es,
-            uint64 bud,
-            ebool fu
-        ) = pool.orders(id);
+        (address o, uint64 e, bool ib, bool act, euint64 pr, euint64 sz, euint64 fl, euint64 es, uint64 bud, ebool fu) =
+            pool.orders(id);
         return Blackroom.Order(o, e, ib, act, pr, sz, fl, es, bud, fu);
     }
 
