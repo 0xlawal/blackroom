@@ -13,7 +13,9 @@ type CellProps = {
 function Cell({ label, children }: CellProps) {
   return (
     <div className="flex flex-none items-baseline gap-2 px-4 py-2">
-      <span className="micro text-fade">{label}</span>
+      <span className="font-accent text-[0.7rem] font-medium uppercase tracking-[0.08em] text-fade">
+        {label}
+      </span>
       <span className="tnum font-mono text-[0.8rem] text-paper">
         {children}
       </span>
