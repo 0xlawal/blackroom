@@ -29,7 +29,18 @@ jobs:
         run: forge fmt --check
 
       - name: Run Forge build
-        run: forge build --sizes
+        run: forge build
+
+      # `forge build --sizes` fails on FhevmVm (the Zama test harness mock,
+      # ~500KB, never deployed) — gate only the contract we actually ship.
+      - name: Size gate — Blackroom under EIP-170
+        run: |
+          forge build --sizes > sizes.txt || true
+          line=$(grep -E '\| Blackroom ' sizes.txt || true)
+          test -n "$line"
+          size=$(echo "$line" | grep -oE '[0-9][0-9,]*' | head -1 | tr -d ',')
+          echo "Blackroom runtime size: $size bytes (limit 24576)"
+          test "$size" -le 24576
 
       - name: Run Forge tests
         run: forge test -vvv
