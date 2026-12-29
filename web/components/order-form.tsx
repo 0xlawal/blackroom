@@ -128,6 +128,7 @@ export function OrderForm() {
 
   return (
     <Panel
+      id="seal"
       step="03"
       title="sealed order"
       note={windowOpen ? "window open" : "window closed"}

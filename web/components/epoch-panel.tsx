@@ -207,7 +207,7 @@ export function EpochPanel() {
           : undefined;
 
   return (
-    <Panel step="01" title="window" note={note}>
+    <Panel id="window" step="01" title="window" note={note}>
       {body}
       {currentEpoch > 0n && (
         <p className="micro mt-4 border-t border-rule pt-3 text-mute">

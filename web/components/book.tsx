@@ -77,6 +77,7 @@ export function Book() {
 
   return (
     <Panel
+      id="book"
       step="04"
       title="the book"
       note={`${count.toString()} order${count === 1n ? "" : "s"} · sealed fields shown as redactions`}

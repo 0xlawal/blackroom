@@ -203,6 +203,7 @@ export function DepositPanel() {
 
   return (
     <Panel
+      id="ledger"
       step="02"
       title="ledger"
       note={address ? "encrypted balances" : "connect to fund"}

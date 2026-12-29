@@ -5,48 +5,10 @@ import { bscTestnet } from "wagmi/chains";
 import Link from "next/link";
 import { formatUnits, shortAddress } from "@/lib/format";
 import { EXPLORER_URL, NATIVE_SYMBOL } from "@/lib/config";
-import { useEpoch } from "@/hooks/use-epoch";
-
-function StatusChip() {
-  const { state } = useEpoch();
-
-  if (state.kind === "unconfigured") {
-    return (
-      <span
-        className="micro border border-danger/60 px-2 py-1.5 text-danger"
-        title="NEXT_PUBLIC_POOL_ADDRESS is not set for this build"
-      >
-        <span className="mr-1.5 inline-block h-1.5 w-1.5 bg-danger align-middle" />
-        pool not set
-      </span>
-    );
-  }
-
-  if (state.kind === "none") {
-    return (
-      <span className="micro border border-rule px-2 py-1.5">
-        <span className="mr-1.5 inline-block h-1.5 w-1.5 bg-mute align-middle" />
-        no window
-      </span>
-    );
-  }
-
-  if (state.kind === "open") {
-    return (
-      <span className="micro border border-safelight/70 px-2 py-1.5 text-safelight">
-        <span className="pulse mr-1.5 inline-block h-1.5 w-1.5 bg-safelight align-middle" />
-        window {state.epoch.toString()} · sealed
-      </span>
-    );
-  }
-
-  return (
-    <span className="micro border border-bid/60 px-2 py-1.5 text-bid">
-      <span className="mr-1.5 inline-block h-1.5 w-1.5 bg-bid align-middle" />
-      window {state.epoch.toString()} · crossing
-    </span>
-  );
-}
+import { NAV, NAV_IDS } from "@/lib/nav";
+import { useScrollSpy } from "@/hooks/use-scroll-spy";
+import { MobileNav } from "./sidebar";
+import { Ticker } from "./ticker";
 
 function WalletControl() {
   const { address, isConnected, chainId } = useAccount();
@@ -93,7 +55,7 @@ function WalletControl() {
         href={`${EXPLORER_URL}/address/${address}`}
         target="_blank"
         rel="noreferrer"
-        className="micro border border-rule px-2 py-1.5 text-paper transition-colors hover:border-safelight hover:text-safelight"
+        className="micro rounded-lg border border-rule px-2 py-1.5 text-paper transition-colors hover:border-safelight hover:text-safelight"
         title={address}
       >
         {address ? shortAddress(address) : ""}
@@ -102,36 +64,49 @@ function WalletControl() {
   );
 }
 
-export function TopBar() {
-  const { state } = useEpoch();
+/** desk / market / the book — where you are in the ledger. */
+function Breadcrumb() {
+  const active = useScrollSpy(NAV_IDS);
+  const group = NAV.find((g) => g.items.some((i) => i.id === active));
+  const item = group?.items.find((i) => i.id === active);
 
   return (
+    <nav aria-label="breadcrumb" className="hidden items-baseline gap-2 md:flex">
+      <span className="micro">blackroom</span>
+      <span className="micro text-rule-bright" aria-hidden="true">
+        /
+      </span>
+      <span className="micro">{group?.label}</span>
+      <span className="micro text-rule-bright" aria-hidden="true">
+        /
+      </span>
+      <span className="micro text-paper">{item?.label}</span>
+    </nav>
+  );
+}
+
+export function TopBar() {
+  return (
     <header className="sticky top-0 z-20 border-b border-rule bg-ink/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-4 px-4 md:px-6">
-        <div className="flex items-baseline gap-3">
-          <Link href="/" className="flex items-baseline gap-2.5">
-            <span
-              className={`inline-block h-2 w-2 translate-y-[-1px] ${
-                state.kind === "open" ? "pulse bg-safelight" : "bg-rule-bright"
-              }`}
-              aria-hidden="true"
-            />
+      <div className="flex h-14 items-center justify-between gap-3 px-4 md:px-6">
+        <div className="flex min-w-0 items-baseline gap-3">
+          <Link
+            href="/"
+            className="flex items-baseline gap-2.5 lg:hidden"
+          >
             <span className="font-display text-[1.35rem] leading-none text-paper">
               Blackroom
             </span>
           </Link>
-          <span className="micro hidden md:inline">
-            sealed liquidity · zama fhevm · bsc testnet
-          </span>
+          <Breadcrumb />
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:block">
-            <StatusChip />
-          </div>
           <WalletControl />
         </div>
       </div>
+      <MobileNav />
+      <Ticker />
     </header>
   );
 }

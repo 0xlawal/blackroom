@@ -240,6 +240,7 @@ export function MyOrders() {
 
   return (
     <Panel
+      id="mine"
       step="05"
       title="my orders"
       note={address ? "owner view" : undefined}

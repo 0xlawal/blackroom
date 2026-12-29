@@ -169,6 +169,7 @@ export function CrossPanel() {
 
   return (
     <Panel
+      id="cross"
       step="06"
       title="crossing"
       note={
