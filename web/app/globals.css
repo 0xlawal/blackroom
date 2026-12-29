@@ -3,49 +3,52 @@
 /*
  * BLACKROOM — visual system
  *
- * The room is a darkroom: near-black warm walls, one safelight, paper
- * documents. Sealed values are literal redactions; decrypting one develops
- * it into view. Rounded cards, hairline rules, no shadows — a desk you
- * work at, not a poster. All text pairings are checked against WCAG AA
- * at minimum.
+ * A monochrome trading desk (after the Bette1 reference): neutral
+ * near-black canvas, cards blacker than the page, a light top bar, white
+ * as the only accent — the "key light" that replaced the amber safelight.
+ * Sealed values are literal redactions; decrypting one develops it into
+ * view. Rounded cards, hairline rules, no shadows. All text pairings are
+ * checked against WCAG AA at minimum.
+ *
+ * Type (Wild Kind combo 4 + sibling mono): DM Serif Display for
+ * statements, Poppins for subheads, Red Hat Display for UI and body,
+ * Red Hat Mono for data.
  */
 
 @theme {
-  /* surfaces — warm blacks, never blue-black */
-  --color-ink: #0b0a09;
-  --color-panel: #121110;
-  --color-raise: #191715;
-  --color-rule: #2a2724;
-  --color-rule-bright: #3a352f;
+  /* surfaces — neutral blacks, no hue */
+  --color-ink: #141414; /* page canvas */
+  --color-panel: #0d0d0d; /* cards, blacker than the canvas */
+  --color-raise: #1a1a1a; /* hover, inputs */
+  --color-rule: #262626;
+  --color-rule-bright: #3a3a3a;
 
   /* text */
-  --color-paper: #efeae0; /* 15.4:1 on ink — AAA */
-  --color-fade: #9a948a; /* 6.6:1 on ink — AAA */
-  --color-mute: #6e6961; /* 3.7:1 — large text and rules only */
+  --color-paper: #f5f5f5; /* 16.4:1 on ink — AAA */
+  --color-fade: #a3a3a3; /* 7.7:1 on ink — AAA */
+  --color-mute: #6e6e6e; /* 3.8:1 — large text and rules only */
 
-  /* the safelight: the one colour allowed on in the dark */
-  --color-safelight: #f0a22e; /* 9.3:1 on ink — AAA */
-  --color-safelight-deep: #c9821f;
-  --color-safelight-dim: #4a3413;
+  /* the key light: white is the accent now */
+  --color-safelight: #ffffff;
+  --color-safelight-deep: #d9d9d9;
+  --color-safelight-dim: #333333;
 
-  /* two sides of the book */
-  --color-bid: #86c29e; /* 9.2:1 on ink — AAA */
-  --color-ask: #e08a63; /* 7.5:1 on ink — AAA */
+  /* two sides of the book — coded by luminance, not hue */
+  --color-bid: #f0f0f0; /* buy = bright */
+  --color-ask: #8f8f8f; /* sell = muted, 5.9:1 on panel */
 
-  --color-danger: #e0655c; /* 6.2:1 on ink — AA */
-  --color-ok: #86c29e;
+  --color-danger: #e0655c; /* 6.0:1 on panel — errors only */
+  --color-ok: #f0f0f0;
 
   /* redaction */
-  --color-seal: #201d19;
-  --color-seal-edge: #35302a;
+  --color-seal: #1c1c1c;
+  --color-seal-edge: #2e2e2e;
 
-  /* type — display for statements, serif accent for subheads, grotesque
-     for UI, mono for data (Combo 3: Instrument Serif / Red Rose /
-     Montserrat, with IBM Plex Mono as the instrument voice) */
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
-  --font-accent: var(--font-red-rose), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-montserrat), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-plex), ui-monospace, "Cascadia Mono", monospace;
+  /* type — display statements, geometric subheads, technical body, mono data */
+  --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  --font-accent: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-red-hat), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, "Cascadia Mono", monospace;
 }
 
 @layer base {
@@ -77,6 +80,11 @@
   :focus-visible {
     outline: 2px solid var(--color-safelight);
     outline-offset: 2px;
+  }
+
+  /* the light top bar: ink outline instead of white-on-white */
+  .on-light :focus-visible {
+    outline-color: var(--color-ink);
   }
 
   /* Numbers that line up in columns. */
@@ -142,13 +150,13 @@
   border: 1px solid var(--color-rule);
 }
 
-/* ── buttons ── */
+/* ── buttons: Bette1-style sans, white key light on primary ── */
 .btn {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.6rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 0.55rem 1.1rem;
   border: 1px solid var(--color-rule-bright);
   border-radius: 0.5rem;
   color: var(--color-paper);
@@ -213,18 +221,18 @@
   outline: none;
 }
 
-/* ── the safelight: a single warm glow, off the corners ── */
+/* ── the key light: a single white glow, off the corners ── */
 .safelight-glow {
   position: fixed;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(240, 162, 46, 0.05), transparent 60%),
-    radial-gradient(50rem 25rem at -10% 110%, rgba(240, 162, 46, 0.03), transparent 60%);
+    radial-gradient(60rem 30rem at 85% -10%, rgba(255, 255, 255, 0.045), transparent 60%),
+    radial-gradient(50rem 25rem at -10% 110%, rgba(255, 255, 255, 0.025), transparent 60%);
   z-index: 0;
 }
 
-/* ── streak: the Gcore-style light shaft behind the statement ── */
+/* ── streak: a pale light shaft behind the statement ── */
 .streak {
   position: relative;
 }
@@ -238,9 +246,9 @@
   background: linear-gradient(
     100deg,
     transparent 32%,
-    rgba(240, 162, 46, 0.13) 47%,
-    rgba(255, 214, 150, 0.2) 50%,
-    rgba(240, 162, 46, 0.1) 53%,
+    rgba(255, 255, 255, 0.05) 47%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 53%,
     transparent 68%
   );
   transform: rotate(14deg);
@@ -266,8 +274,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(75rem 42rem at 80% -14%, rgba(240, 162, 46, 0.16), transparent 62%),
-    radial-gradient(55rem 32rem at 4% 114%, rgba(240, 162, 46, 0.07), transparent 60%);
+    radial-gradient(75rem 42rem at 80% -14%, rgba(255, 255, 255, 0.1), transparent 62%),
+    radial-gradient(55rem 32rem at 4% 114%, rgba(255, 255, 255, 0.05), transparent 60%);
   animation: intro-glow 2.4s ease both;
 }
 @keyframes intro-glow {
@@ -359,7 +367,7 @@
     transform: translateX(103%);
   }
 }
-/* a safelight sweep crosses the name once, like a print catching light */
+/* a light sweep crosses the name once, like a print catching light */
 .intro-sweep {
   position: absolute;
   top: -25%;
@@ -369,9 +377,9 @@
   background: linear-gradient(
     100deg,
     transparent,
-    rgba(240, 162, 46, 0.3),
-    rgba(255, 236, 200, 0.55),
-    rgba(240, 162, 46, 0.3),
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.24),
     transparent
   );
   transform: skewX(-16deg) translateX(-180%);

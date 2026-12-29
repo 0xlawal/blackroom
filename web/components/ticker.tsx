@@ -56,7 +56,7 @@ export function Ticker() {
 
   return (
     <div
-      className="flex overflow-x-auto border-t border-rule bg-ink/70"
+      className="flex overflow-x-auto border-t border-rule bg-ink"
       aria-label="pool statistics"
     >
       <Cell label="window">{windowValue}</Cell>

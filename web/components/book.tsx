@@ -23,7 +23,11 @@ export function Sealed({ wide = false }: { wide?: boolean }) {
 function SideTag({ isBuy }: { isBuy: boolean }) {
   return (
     <span
-      className={`font-mono text-xs tracking-[0.1em] uppercase ${isBuy ? "text-bid" : "text-ask"}`}
+      className={`inline-block rounded-full px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] ${
+        isBuy
+          ? "bg-paper text-ink"
+          : "border border-rule-bright text-fade"
+      }`}
     >
       {isBuy ? "buy" : "sell"}
     </span>
@@ -33,7 +37,7 @@ function SideTag({ isBuy }: { isBuy: boolean }) {
 export function RowState({ row, openEpoch }: { row: OrderRow; openEpoch: bigint | null }) {
   if (!row.active) {
     return (
-      <span className="micro text-mute">
+      <span className="micro text-fade">
         <span
           className="mr-1.5 inline-block h-1.5 w-1.5 bg-mute align-middle"
           aria-hidden="true"
@@ -44,9 +48,9 @@ export function RowState({ row, openEpoch }: { row: OrderRow; openEpoch: bigint 
   }
   const working = openEpoch !== null && row.epoch === openEpoch;
   return (
-    <span className={`micro ${working ? "text-safelight" : "text-bid"}`}>
+    <span className={`micro ${working ? "text-safelight" : "text-fade"}`}>
       <span
-        className={`mr-1.5 inline-block h-1.5 w-1.5 align-middle ${working ? "pulse bg-safelight" : "bg-bid"}`}
+        className={`mr-1.5 inline-block h-1.5 w-1.5 align-middle ${working ? "pulse bg-safelight" : "bg-fade"}`}
         aria-hidden="true"
       />
       {working ? "working" : "live"}
@@ -78,7 +82,7 @@ export function Book() {
   return (
     <Panel
       id="book"
-      step="04"
+      step="03"
       title="the book"
       note={`${count.toString()} order${count === 1n ? "" : "s"} · sealed fields shown as redactions`}
     >

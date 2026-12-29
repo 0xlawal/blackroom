@@ -1,5 +1,4 @@
 import { TopBar } from "@/components/top-bar";
-import { Sidebar } from "@/components/sidebar";
 import { Intro } from "@/components/intro";
 import { ReplayIntro } from "@/components/replay-intro";
 import { EpochPanel } from "@/components/epoch-panel";
@@ -22,13 +21,13 @@ function Statement() {
   return (
     <section
       id="overview"
-      className="streak scroll-mt-36 overflow-hidden rounded-xl border border-rule bg-panel px-6 py-9 md:px-9 md:py-12 lg:scroll-mt-28"
+      className="streak scroll-mt-36 overflow-hidden rounded-xl border border-rule bg-panel px-6 py-8 md:px-9 md:py-11 lg:scroll-mt-28"
     >
       <div className="relative">
         <p className="micro">
           zama fhevm · bnb smart chain testnet · encrypted call auction
         </p>
-        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] tracking-[-0.01em] text-paper">
+        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[1.06] tracking-[-0.01em] text-fade">
           Sealed orders in.{" "}
           <em className="text-safelight italic">One price out.</em>
         </h1>
@@ -48,7 +47,7 @@ function Statement() {
               className="rounded-lg border border-rule bg-ink/70 px-4 py-4"
             >
               <span className="micro text-safelight">{item.step}</span>
-              <p className="mt-2 font-accent text-[0.95rem] leading-snug text-paper">
+              <p className="mt-2 font-accent text-[0.95rem] font-light leading-snug text-paper">
                 {item.label}
               </p>
               <p className="mt-1.5 text-sm leading-snug text-fade">
@@ -64,7 +63,7 @@ function Statement() {
 
 function DeployNotice() {
   return (
-    <div className="mt-5 rounded-xl border border-danger/50 bg-panel px-5 py-4">
+    <div className="rounded-xl border border-danger/50 bg-panel px-5 py-4">
       <p className="micro text-danger">contract not deployed in this build</p>
       <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-fade">
         No <code className="font-mono text-[0.85em] text-paper">NEXT_PUBLIC_POOL_ADDRESS</code>{" "}
@@ -81,7 +80,7 @@ function DeployNotice() {
 function Footer() {
   return (
     <footer className="mt-12 border-t border-rule">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-4 py-6 md:px-6">
+      <div className="mx-auto flex w-full max-w-[1500px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-4 py-6 md:px-6">
         <p className="micro max-w-[52ch] leading-relaxed">
           no admin keys · windows open by clock · pairs cross by anyone ·
           fills develop under a trader&apos;s own permit
@@ -132,32 +131,31 @@ export default function Home() {
   return (
     <>
       <Intro />
-      <Sidebar />
 
-      <div className="relative z-10 flex min-h-screen w-full flex-col lg:pl-64">
+      <div className="relative z-10 flex min-h-screen w-full flex-col">
         <TopBar />
 
-        <main className="mx-auto w-full max-w-[1500px] flex-1 px-4 py-6 md:px-6">
+        <main className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col gap-5 px-4 py-6 md:px-6">
           <Statement />
           {POOL_ADDRESS.length === 0 && <DeployNotice />}
 
-          <div className="mt-5 grid gap-5 lg:grid-cols-[26rem_minmax(0,1fr)]">
-            {/* the machine: clock, ledger, ticket */}
-            <div className="flex flex-col gap-5">
-              <EpochPanel />
-              <DepositPanel />
-              <OrderForm />
-            </div>
-
-            {/* the ledger: book, owner view, crossing */}
-            <div className="flex flex-col gap-5">
-              <Book />
-              <div className="grid gap-5 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-                <MyOrders />
-                <CrossPanel />
-              </div>
-            </div>
+          {/* the desk row: window beside the ledger */}
+          <div className="grid gap-5 lg:grid-cols-2">
+            <EpochPanel />
+            <DepositPanel />
           </div>
+
+          {/* the book — the page's history table */}
+          <Book />
+
+          {/* the actions: seal a ticket, cross the book */}
+          <div className="grid gap-5 lg:grid-cols-2">
+            <OrderForm />
+            <CrossPanel />
+          </div>
+
+          {/* the owner ledger */}
+          <MyOrders />
         </main>
 
         <Footer />

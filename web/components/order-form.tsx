@@ -129,7 +129,7 @@ export function OrderForm() {
   return (
     <Panel
       id="seal"
-      step="03"
+      step="04"
       title="sealed order"
       note={windowOpen ? "window open" : "window closed"}
     >
@@ -153,9 +153,9 @@ export function OrderForm() {
               className={`py-2 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
                 active
                   ? option === "buy"
-                    ? "bg-bid/15 text-bid"
-                    : "bg-ask/15 text-ask"
-                  : "text-mute hover:text-paper"
+                    ? "bg-paper text-ink"
+                    : "bg-[#2e2e2e] text-paper"
+                  : "text-fade hover:text-paper"
               }`}
             >
               {option}
@@ -224,7 +224,7 @@ export function OrderForm() {
         </p>
       ))}
       {!windowOpen && configured && (
-        <p className="micro mt-2 text-mute">
+        <p className="micro mt-2 text-fade">
           the window is closed — open one in 01
         </p>
       )}

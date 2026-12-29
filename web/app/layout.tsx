@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
-import { Montserrat, IBM_Plex_Mono, Instrument_Serif, Red_Rose } from "next/font/google";
+import { DM_Serif_Display, Poppins, Red_Hat_Display, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
-const instrument = Instrument_Serif({
+/* Wild Kind Combo 4 "The Bold Statement" (DM Serif Display headings,
+ * Poppins subheads, Red Hat Display body) plus Red Hat Mono from Combo 5
+ * — the sibling face — as the data voice. Every role from the article. */
+const display = DM_Serif_Display({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  variable: "--font-dm-serif",
   display: "swap",
 });
 
-/* Combo 3 "The Modern Classic" (wild-kind.co): Instrument Serif for
- * statements, Red Rose for subheads, Montserrat for UI and body — plus
- * IBM Plex Mono as the data voice the pairing list doesn't cover. */
-const montserrat = Montserrat({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  weight: ["300", "400", "500"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
-const redRose = Red_Rose({
+const redHat = Red_Hat_Display({
   subsets: ["latin"],
-  variable: "--font-red-rose",
+  variable: "--font-red-hat",
   display: "swap",
 });
 
-const plex = IBM_Plex_Mono({
+const redHatMono = Red_Hat_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex",
+  variable: "--font-red-hat-mono",
   display: "swap",
 });
 
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrument.variable} ${montserrat.variable} ${redRose.variable} ${plex.variable} h-full antialiased`}
+      className={`${display.variable} ${poppins.variable} ${redHat.variable} ${redHatMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <div className="safelight-glow" aria-hidden="true" />

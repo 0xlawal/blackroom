@@ -12,7 +12,7 @@ type Mode = "hidden" | "run" | "out";
 
 /**
  * The opening title: the name develops out of redaction bars under the
- * safelight, then the room fades in. Plays once per session, skips itself
+ * key light, then the room fades in. Plays once per session, skips itself
  * entirely under prefers-reduced-motion, and can be replayed from the
  * footer or with ?intro=1. Coded, not a video — zero bytes of media.
  */

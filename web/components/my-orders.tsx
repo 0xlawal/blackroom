@@ -142,7 +142,11 @@ export function MyOrders() {
                     </td>
                     <td className={TD}>
                       <span
-                        className={`font-mono text-xs tracking-[0.1em] uppercase ${row.isBuy ? "text-bid" : "text-ask"}`}
+                        className={`inline-block rounded-full px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] ${
+                          row.isBuy
+                            ? "bg-paper text-ink"
+                            : "border border-rule-bright text-fade"
+                        }`}
                       >
                         {row.isBuy ? "buy" : "sell"}
                       </span>
@@ -187,7 +191,7 @@ export function MyOrders() {
                               : "refund"}
                         </button>
                       ) : (
-                        <span className="micro text-mute">—</span>
+                        <span className="micro text-fade">—</span>
                       )}
                     </td>
                   </tr>
@@ -241,7 +245,7 @@ export function MyOrders() {
   return (
     <Panel
       id="mine"
-      step="05"
+      step="06"
       title="my orders"
       note={address ? "owner view" : undefined}
     >

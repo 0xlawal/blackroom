@@ -181,7 +181,7 @@ export function EpochPanel() {
             </button>
           </div>
           {!isConnected && (
-            <p className="micro mt-2 text-mute">connect a wallet to open</p>
+            <p className="micro mt-2 text-fade">connect a wallet to open</p>
           )}
           {isConnected && !onPoolChain && (
             <p className="micro mt-2 text-danger">switch to bsc testnet</p>
@@ -210,7 +210,7 @@ export function EpochPanel() {
     <Panel id="window" step="01" title="window" note={note}>
       {body}
       {currentEpoch > 0n && (
-        <p className="micro mt-4 border-t border-rule pt-3 text-mute">
+        <p className="micro mt-4 border-t border-rule pt-3 text-fade">
           epochs opened this pool: {currentEpoch.toString()}
         </p>
       )}

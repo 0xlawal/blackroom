@@ -129,10 +129,10 @@ export function CrossPanel() {
                 <span className="micro">
                   epoch {pair.buy.epoch.toString()}
                 </span>
-                <span className="micro text-mute">
+                <span className="micro text-fade">
                   {shortAddress(pair.buy.owner)} → {shortAddress(pair.sell.owner)}
                 </span>
-                <span className="micro text-mute">
+                <span className="micro text-fade">
                   ×{pair.buy.crosses.toString()}+{pair.sell.crosses.toString()}/
                   {maxCross} crosses used
                 </span>
@@ -152,7 +152,7 @@ export function CrossPanel() {
           ))}
         </ul>
         {fresh.length > shown.length && (
-          <p className="micro mt-3 text-mute">
+          <p className="micro mt-3 text-fade">
             +{(fresh.length - shown.length).toString()} more pair
             {fresh.length - shown.length === 1 ? "" : "s"} available
           </p>
@@ -170,7 +170,7 @@ export function CrossPanel() {
   return (
     <Panel
       id="cross"
-      step="06"
+      step="05"
       title="crossing"
       note={
         POOL_ADDRESS.length === 0
