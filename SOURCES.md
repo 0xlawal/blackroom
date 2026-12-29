@@ -39,6 +39,10 @@ Rule: study 3–5 comparable real products before writing code. What we steal, w
 - Dribbble `crypto-wallet-dark` / `crypto-app-dark` — dark-first, crypto-native, minimal chrome.
 - Awwwards: **Qrypt**, **Trustap** (encrypted P2P escrow), BuckitUp — privacy communicated through restraint, not padlock icons.
 - **zeroscore-midnight** (GitHub) — Awwwards-tier ZK Proof Studio; bar for hackathon UI ambition: cinematic grain, spring physics, no stock art.
+- **Gcore "Inference at the Edge"** (pinterest.com/pin/1088111959986134023) — near-black + warm amber light-streak. Steal: the single diagonal safelight shaft behind the statement (`.streak`).
+- **"Three Graces" / Sandhill Studio dark editorial** (pinterest.com/pin/955748352150581971) — huge tracked serif name reveal. Steal: the opening title developing out of redaction bars (`components/intro.tsx`), coded in CSS — no video bytes.
+- **Quantix trading dashboard** (user screenshot) — fixed left sidebar, breadcrumb top bar, stats ticker strip, rounded cards. Steal: the desk shell structure (`components/sidebar.tsx`, `top-bar.tsx`, `ticker.tsx`).
+- **wild-kind.co/free-commercial-font-pairings** — 12 free commercial pairings, picked **Combo 3 "The Modern Classic"**: Instrument Serif (headings) + Red Rose (subheads) + Montserrat (body); IBM Plex Mono kept as the data voice the list doesn't cover. Also applied its styling tips: uppercase subheads, negative tracking on display headings.
 - **Differentiate:** those are marketing sites. Ours is a *trading terminal* — density, keyboard-first, real numbers. No hero-and-3-cards.
 
 ## Zama primary sources (protocol truth)
