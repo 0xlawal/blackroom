@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/*
+ * BLACKROOM — visual system
+ *
+ * The room is a darkroom: near-black warm walls, one safelight, paper
+ * documents. Sealed values are literal redactions; decrypting one develops
+ * it into view. Sharp corners, hairline rules, no shadows — a ledger, not
+ * a dashboard. All text pairings are checked against WCAG AA at minimum.
+ */
+
+@theme {
+  /* surfaces — warm blacks, never blue-black */
+  --color-ink: #0b0a09;
+  --color-panel: #121110;
+  --color-raise: #191715;
+  --color-rule: #2a2724;
+  --color-rule-bright: #3a352f;
+
+  /* text */
+  --color-paper: #efeae0; /* 15.4:1 on ink — AAA */
+  --color-fade: #9a948a; /* 6.6:1 on ink — AAA */
+  --color-mute: #6e6961; /* 3.7:1 — large text and rules only */
+
+  /* the safelight: the one colour allowed on in the dark */
+  --color-safelight: #f0a22e; /* 9.3:1 on ink — AAA */
+  --color-safelight-deep: #c9821f;
+  --color-safelight-dim: #4a3413;
+
+  /* two sides of the book */
+  --color-bid: #86c29e; /* 9.2:1 on ink — AAA */
+  --color-ask: #e08a63; /* 7.5:1 on ink — AAA */
+
+  --color-danger: #e0655c; /* 6.2:1 on ink — AA */
+  --color-ok: #86c29e;
+
+  /* redaction */
+  --color-seal: #201d19;
+  --color-seal-edge: #35302a;
+
+  /* type — display for statements, grotesque for UI, mono for data */
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, "Cascadia Mono", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-rule-bright) var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-safelight);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-safelight);
+    outline-offset: 2px;
+  }
+
+  /* Numbers that line up in columns. */
+  .tnum,
+  input[type="text"],
+  input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ── micro label: uppercase mono, the voice of the instrument panel ── */
+.micro {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-fade);
+}
+
+/* ── redaction: what you may not read yet ── */
+.redacted {
+  position: relative;
+  display: inline-block;
+  min-width: 5ch;
+  padding: 0 0.35em;
+  color: transparent;
+  background: var(--color-seal);
+  border: 1px solid var(--color-seal-edge);
+  user-select: none;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.redacted::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: var(--color-seal);
+  border: 1px solid var(--color-seal-edge);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.redacted[data-revealed="true"] {
+  color: var(--color-paper);
+  background: transparent;
+  border-color: transparent;
+}
+
+.redacted[data-revealed="true"]::after {
+  transform: scaleX(0);
+}
+
+/* Wider bar for price-sized slots in the ledger tables. */
+.redacted.redacted-lg {
+  min-width: 9ch;
+}
+
+/* ── panel: a sheet in the ledger ── */
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-rule);
+}
+
+/* ── buttons ── */
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-rule-bright);
+  color: var(--color-paper);
+  background: var(--color-raise);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--color-safelight);
+  color: var(--color-safelight);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-safelight);
+  border-color: var(--color-safelight);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-safelight-deep);
+  border-color: var(--color-safelight-deep);
+  color: var(--color-ink);
+}
+
+/* ── inputs: ruled fields, not rounded boxes ── */
+.field {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--color-paper);
+  background: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  padding: 0.6rem 0.75rem;
+  transition: border-color 0.15s ease;
+}
+
+.field::placeholder {
+  color: var(--color-mute);
+}
+
+.field:hover {
+  border-color: var(--color-rule-bright);
+}
+
+.field:focus {
+  border-color: var(--color-safelight);
+  outline: none;
+}
+
+.field:focus-visible {
+  outline: none;
+}
+
+/* ── the safelight: a single warm glow, off the corners ── */
+.safelight-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(240, 162, 46, 0.05), transparent 60%),
+    radial-gradient(50rem 25rem at -10% 110%, rgba(240, 162, 46, 0.03), transparent 60%);
+  z-index: 0;
+}
+
+/* ── motion: quiet, short, never bouncy ── */
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.develop {
+  animation: develop 0.35s ease-out both;
+}
+
+@keyframes pulse-safelight {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.pulse {
+  animation: pulse-safelight 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
