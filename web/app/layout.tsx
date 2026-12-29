@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Montserrat, IBM_Plex_Mono, Instrument_Serif, Red_Rose } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
@@ -11,9 +11,18 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const archivo = Archivo({
+/* Combo 3 "The Modern Classic" (wild-kind.co): Instrument Serif for
+ * statements, Red Rose for subheads, Montserrat for UI and body — plus
+ * IBM Plex Mono as the data voice the pairing list doesn't cover. */
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const redRose = Red_Rose({
+  subsets: ["latin"],
+  variable: "--font-red-rose",
   display: "swap",
 });
 
@@ -34,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrument.variable} ${archivo.variable} ${plex.variable} h-full antialiased`}
+      className={`${instrument.variable} ${montserrat.variable} ${redRose.variable} ${plex.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <div className="safelight-glow" aria-hidden="true" />

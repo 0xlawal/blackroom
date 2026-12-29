@@ -28,7 +28,7 @@ function Statement() {
         <p className="micro">
           zama fhevm · bnb smart chain testnet · encrypted call auction
         </p>
-        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] text-paper">
+        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] tracking-[-0.01em] text-paper">
           Sealed orders in.{" "}
           <em className="text-safelight italic">One price out.</em>
         </h1>
@@ -48,7 +48,9 @@ function Statement() {
               className="rounded-lg border border-rule bg-ink/70 px-4 py-4"
             >
               <span className="micro text-safelight">{item.step}</span>
-              <p className="mt-2 font-mono text-sm text-paper">{item.label}</p>
+              <p className="mt-2 font-accent text-[0.95rem] leading-snug text-paper">
+                {item.label}
+              </p>
               <p className="mt-1.5 text-sm leading-snug text-fade">
                 {item.detail}
               </p>

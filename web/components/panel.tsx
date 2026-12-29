@@ -25,7 +25,9 @@ export function Panel({ id, step, title, note, children, className }: Props) {
         <h2 className="micro">
           <span className="text-safelight">{step}</span>
           <span className="mx-1.5 text-rule-bright">/</span>
-          <span className="text-paper">{title}</span>
+          <span className="font-accent text-[0.95rem] text-paper">
+            {title}
+          </span>
         </h2>
         {note ? <div className="micro text-fade">{note}</div> : null}
       </header>
