@@ -36,6 +36,11 @@ cd blackroom
 forge test
 ```
 
+A live deployment runs on BNB Smart Chain testnet (chain 97):
+[`0xe3111a70dF8D449775d578EC0169568D03434854`](https://testnet.bscscan.com/address/0xe3111a70dF8D449775d578EC0169568D03434854)
+— verified code, 18,086 bytes. Point `web/.env.local` at it with
+`NEXT_PUBLIC_POOL_ADDRESS` and the terminal reads live chain state.
+
 The suite runs under the protocol's real HCU caps (20M HCU/transaction, 5M depth) —
 every passing test is proof the call fits on-chain. `test_diagMeasureHCU` logs the exact
 per-operation numbers (lifts the depth cap for measurement only).

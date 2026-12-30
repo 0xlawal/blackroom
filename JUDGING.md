@@ -49,7 +49,7 @@ pairs at the midpoint → traders develop their fills.**
 | CI runs fmt + build + EIP-170 size gate + full suite on every push | `.github/workflows/test.yml` (green on `main`) |
 | Six-panel frontend wired to the contract ABI: window/epoch control, encrypted ledger, sealed order ticket, public book, owner view with develop, permissionless crossing | `web/app/page.tsx`, `web/components/*`, `web/abi/Blackroom.json` |
 | Real chain reads/writes: wagmi + `@zama-fhe/react-sdk` (encrypt → writeContract → receipt → refetch), BSC testnet config | `web/lib/wagmi.ts`, `web/components/providers.tsx`, `web/lib/config.ts` |
-| 🔶 Live testnet deployment + address in the UI | pending faucet → `forge script script/Deploy.s.sol` → `NEXT_PUBLIC_POOL_ADDRESS` |
+| Live testnet deployment + address in the UI | ✅ `0xe3111a70dF8D449775d578EC0169568D03434854` on chain 97 (18,086 B code verified via `eth_getCode`), set as `NEXT_PUBLIC_POOL_ADDRESS`; broadcast log in `broadcast/Deploy.s.sol/97/run-latest.json` |
 | 🔶 Live web demo | pending Vercel deploy (git integration, root `web/`) |
 
 ## 4. User experience — encrypted state made straightforward
@@ -80,7 +80,7 @@ pairs at the midpoint → traders develop their fills.**
 
 - [x] Project codebase — https://github.com/0xlawal/blackroom (public, CI green)
 - [ ] App website — Vercel deploy, pending `NEXT_PUBLIC_POOL_ADDRESS`
-- [ ] BSC testnet deployment — pending faucet to `0x30361a2daf2E519490FbAc239e184ea8DFd4AeD0`
+- [x] BSC testnet deployment — `0xe3111a70dF8D449775d578EC0169568D03434854` (chain 97, code verified, CI green)
 - [ ] X post introducing the product — ⏳ owner task
 - [ ] Video pitch (3 minutes) — ⏳ owner task
 - [ ] Live demo walkthrough (deposit → seal → cross → develop) on testnet — 🔶 after deploy
